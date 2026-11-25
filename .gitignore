@@ -21,3 +21,7 @@ gdrive-oauth.json.json
 
 # Local DVC credentials
 .dvc/config.local
+
+# MLflow local artifact store (mlflow.db is tracked)
+mlruns/
+mlartifacts/
