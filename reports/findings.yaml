@@ -1,49 +1,39 @@
-
-group_id: "G072"
-problem_id: "MP092"
-
+group_id: G072
+problem_id: MP092
 data_issues:
   leaking_column:
     present: true
-    column: "duration_from_phone_bill"
-
+    column: duration_from_phone_bill
   unit_mixup:
     present: true
-    column: "agent_exp_months"
-    group_value: "Team Gamma"
+    column: agent_exp_months
+    group_value: Team Gamma
     factor: 30
-
   sentinel_value:
     present: true
-    column: "issue_count"
+    column: issue_count
     value: -999
     count: 47
-
   duplicate_rows:
     present: false
     count: null
-
   stuck_sensor:
     present: false
     column: null
     start_date: null
     end_date: null
-
   target_typos:
     present: false
     count: null
-
   spelling_variants:
     present: false
     column: null
     true_levels: null
-
 tracking:
-  experiment_name: null
-  best_run_id: null
-  registered_model_name: null
-  champion_version: null
-
+  experiment_name: mp092-helpline-v1
+  best_run_id: c6db5afdd6d14fd9bfe8c7ed213b3675
+  registered_model_name: mp092-helpline-model
+  champion_version: 1
 monitoring:
   psi:
     queue_wait_sec: null
@@ -54,9 +44,9 @@ monitoring:
     caller_age: null
   most_drifted_feature: null
   mae_by_group:
-    'Team Alpha': null
-    'Team Beta': null
-    'Team Gamma': null
+    Team Alpha: null
+    Team Beta: null
+    Team Gamma: null
   worst_served_group: null
   mae_v1_on_check: null
   mae_v2_on_check: null

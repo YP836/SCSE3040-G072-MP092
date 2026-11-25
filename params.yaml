@@ -1,0 +1,53 @@
+data:
+  raw_train: data/raw/train.csv
+  cleaned_train: data/processed/train_clean.csv
+  cleaned_holdout: data/processed/holdout_features_clean.csv
+  target: handle_min
+  numeric_features:
+    - queue_wait_sec
+    - agent_exp_months
+    - previous_calls
+    - issue_count
+    - hour
+    - caller_age
+  categorical_features:
+    - language
+    - team
+
+split:
+  test_size: 0.2
+  random_state: 42
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp092-helpline-v1
+  registered_model_name: mp092-helpline-model
+  champion_alias: champion
+
+models:
+  ridge_alpha_1:
+    type: ridge
+    params:
+      alpha: 1.0
+  ridge_alpha_10:
+    type: ridge
+    params:
+      alpha: 10.0
+  random_forest:
+    type: random_forest
+    params:
+      n_estimators: 150
+      max_depth: 10
+      random_state: 42
+  gradient_boosting:
+    type: gradient_boosting
+    params:
+      n_estimators: 150
+      learning_rate: 0.05
+      max_depth: 3
+      random_state: 42
+
+outputs:
+  model_path: models/model.joblib
+  predictions_path: predictions/holdout_predictions.csv
+  findings_path: reports/findings.yaml
