@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: mp092-api
-          image: mp092-api:1.0
+          image: mp092-api:1.2
           imagePullPolicy: IfNotPresent
 
           ports:
@@ -39,3 +39,4 @@ spec:
               port: 8000
             initialDelaySeconds: 20
             periodSeconds: 20
+
