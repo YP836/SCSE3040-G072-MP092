@@ -5,6 +5,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+from src.mp092.json_logging import log_prediction
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_PATH = ROOT / "models" / "model.joblib"
@@ -58,6 +59,7 @@ def predict(data: PredictionInput):
             columns=FEATURES,
         )
         prediction = float(model.predict(input_data)[0])
+        log_prediction(prediction, model_version="model.joblib")
 
         return {"prediction": round(prediction, 4)}
 
