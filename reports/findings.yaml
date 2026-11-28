@@ -36,18 +36,18 @@ tracking:
   champion_version: 1
 monitoring:
   psi:
-    queue_wait_sec: null
-    agent_exp_months: null
-    previous_calls: null
-    issue_count: null
-    hour: null
-    caller_age: null
-  most_drifted_feature: null
+    queue_wait_sec: 0.05748078018468231
+    agent_exp_months: 0.0977895348570365
+    previous_calls: 4.3576419797116515
+    issue_count: 0.534058757709486
+    hour: 0.0637601213593427
+    caller_age: 0.0459194121479813
+  most_drifted_feature: previous_calls
   mae_by_group:
-    Team Alpha: null
-    Team Beta: null
-    Team Gamma: null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Team Alpha: 5.60170915094083
+    Team Beta: 0.8144451408889494
+    Team Gamma: 0.9545774953221553
+  worst_served_group: Team Alpha
+  mae_v1_on_check: 2.58941167379828
+  mae_v2_on_check: 1.858315988845886
+  decision: v2_candidate_ready_for_review
